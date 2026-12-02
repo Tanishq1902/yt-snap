@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YT Snap Gallery</title>
+  <link rel="icon" href="../icons/icon48.png">
+  <link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+  <!-- Left: list of videos -->
+  <aside id="sidebar">
+    <header class="side-head">
+      <img src="../icons/icon48.png" alt="" width="28" height="28">
+      <div>
+        <h1>YT Snap</h1>
+        <p id="total" class="muted"></p>
+      </div>
+    </header>
+    <ul id="video-list"></ul>
+    <footer class="side-foot">
+      <button id="zip-everything" class="btn" title="Every screenshot of every video, one folder per video">All videos as ZIP</button>
+    </footer>
+  </aside>
+
+  <!-- Right: screenshots of the selected video -->
+  <main id="main">
+    <section id="empty" class="empty" hidden>
+      <h2>No screenshots yet</h2>
+      <p id="empty-help">Open a YouTube video and press the shortcut, or click the camera button in the player.</p>
+    </section>
+
+    <section id="video-view" hidden>
+      <header class="video-head">
+        <div class="video-info">
+          <h2 id="video-title"></h2>
+          <p class="muted">
+            <span id="video-meta"></span> ·
+            <a id="video-link" target="_blank" rel="noopener">Open on YouTube</a>
+          </p>
+        </div>
+        <div class="actions">
+          <button id="copy-all" class="btn" title="The clipboard holds one image, so all screenshots are stacked into one tall image">Copy all</button>
+          <span class="pdf-group">
+            <select id="pdf-layout" aria-label="Screenshots per PDF page">
+              <option value="2">2 per page (stacked)</option>
+              <option value="4">4 per page</option>
+              <option value="6">6 per page</option>
+              <option value="full">Full, no borders (1 per page)</option>
+              <option value="full2">Full, no borders (2 per page)</option>
+            </select>
+            <label class="check" title="When ticked, clicking an image in the PDF opens the video on YouTube at that moment">
+              <input type="checkbox" id="pdf-links"> Clickable links
+            </label>
+            <button id="export-pdf" class="btn primary">Export PDF</button>
+          </span>
+          <button id="export-zip" class="btn">Download ZIP</button>
+          <button id="delete-video" class="btn danger">Delete all</button>
+        </div>
+      </header>
+      <div id="grid"></div>
+    </section>
+  </main>
+
+  <!-- Full-size viewer -->
+  <div id="lightbox" hidden>
+    <button class="lb-btn lb-close" title="Close (Esc)" aria-label="Close">✕</button>
+    <button class="lb-btn lb-prev" title="Previous (←)" aria-label="Previous">‹</button>
+    <figure>
+      <img id="lb-image" alt="">
+      <figcaption>
+        <a id="lb-time" target="_blank" rel="noopener" title="Open the video at this moment"></a>
+        <span id="lb-count" class="muted"></span>
+        <p id="lb-note"></p>
+      </figcaption>
+    </figure>
+    <button class="lb-btn lb-next" title="Next (→)" aria-label="Next">›</button>
+  </div>
+
+  <div id="status" role="status" aria-live="polite"></div>
+
+  <!-- Bundled libraries (no internet needed), then the page's own code -->
+  <script src="../lib/jspdf.umd.min.js"></script>
+  <script src="../lib/jszip.min.js"></script>
+  <script type="module" src="gallery.js"></script>
+</body>
+</html>

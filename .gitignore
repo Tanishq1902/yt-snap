@@ -1,0 +1,106 @@
+# ---------------------------------------------------------------
+# YT Snap .gitignore
+# The extension itself is plain HTML/CSS/JS with no build step, so
+# almost everything below is "just in case" protection.
+# ---------------------------------------------------------------
+
+# --- Secrets, keys and credentials (never commit these) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crx
+*.p12
+*.pfx
+*.jks
+*.keystore
+secrets.*
+secret.*
+credentials*.json
+client_secret*.json
+service-account*.json
+token.json
+*.token
+.npmrc
+.netrc
+# Future OneNote / Microsoft Graph work: keep app IDs and secrets out of git
+azure-app.json
+graph-config.local.*
+
+# --- Packed extension / build outputs ---
+# (.crx is a packed extension, .pem is its private signing key; both listed above)
+dist/
+build/
+out/
+release/
+releases/
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.tgz
+
+# --- Executables and installers ---
+*.exe
+*.msi
+*.dll
+*.dmg
+*.pkg
+*.app
+*.deb
+*.rpm
+*.AppImage
+*.bat.bak
+
+# --- Node / npm (not used, but blocks accidental installs) ---
+node_modules/
+package-lock.json
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-store/
+
+# --- Python (helper scripts, video rendering) ---
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# --- Files exported or downloaded while testing ---
+# Real exports from the gallery can contain other people's video frames.
+downloads/
+exports/
+*.pdf
+*.crdownload
+*.part
+# Raw frames used while rendering the demo video
+docs/frames/
+docs/_render/
+
+# --- Logs and temp files ---
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+
+# --- OS and editor clutter ---
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+$RECYCLE.BIN/
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.code-workspace
+
+# --- Claude Code: personal settings and local memory ---
+.claude/settings.local.json
+.claude/*.local.*
+CLAUDE.local.md

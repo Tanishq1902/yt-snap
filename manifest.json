@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "YT Snap",
+  "version": "0.1.0",
+  "description": "Save YouTube video frames with the title, link and timestamp. Works offline.",
+
+  "permissions": ["unlimitedStorage", "activeTab", "scripting"],
+  "host_permissions": ["https://www.youtube.com/*"],
+
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+
+  "action": {
+    "default_title": "YT Snap",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+
+  "commands": {
+    "capture-frame": {
+      "suggested_key": { "default": "Alt+Shift+S" },
+      "description": "Save a screenshot of the current YouTube video"
+    }
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["page-bridge.js"],
+      "world": "MAIN",
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+# Normalise line endings in the repo; Windows checkouts still get CRLF where Git is set up that way.
+* text=auto
+
+# Images and video are binary: never touch their bytes.
+*.png  binary
+*.jpg  binary
+*.gif  binary
+*.webp binary
+*.mp4  binary
+
+# Bundled third-party libraries: hide them from GitHub's language stats and diffs.
+lib/*.min.js linguist-vendored -diff
