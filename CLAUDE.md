@@ -55,6 +55,11 @@ every open YouTube tab, before each hotkey capture, and when the popup opens (po
 `{type:'ensure-content-script', tabId}`). Because of this:
 - `content.js` is wrapped in an IIFE (re-injection must not clash with the old copy's top-level names) and removes
   stale `.ytsnap-button`s from an older copy on start.
+- Two live copies of `content.js` can end up in one tab (e.g. injected while the page is still loading, then
+  Chrome adds the manifest copy at `document_idle`). Both would capture on one press, and the second copy's
+  "Already saved" toast would hide the first one's "Saved". So each copy writes a random id to
+  `document.documentElement.dataset.ytsnapCopy`; only the copy whose id is still there answers messages,
+  captures, and owns the camera button (`button.dataset.ytsnapCopy`).
 - `page-bridge.js` guards with `window.__ytsnapBridge` (the page's MAIN world outlives extension reloads).
 - The popup falls back to the tab's URL/title if the content script still can't be reached.
 

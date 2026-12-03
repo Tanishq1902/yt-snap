@@ -12,7 +12,17 @@
 
   let busy = false; // ignore new presses while a capture is still running
 
+  // Only ONE copy of this script may act in a tab. Two copies can end up in the same tab, e.g. when
+  // background.js injects one while the page is still loading and Chrome then adds the manifest copy
+  // too. Both would capture on one press: the first saves, the second is refused as a duplicate and
+  // its "Already saved" toast replaces the "Saved" one. So each copy writes its own id on the page
+  // (the page's DOM is shared by every copy), and only the copy whose id is still there does anything.
+  const COPY_ID = Math.random().toString(36).slice(2);
+  document.documentElement.dataset.ytsnapCopy = COPY_ID;
+  const isCurrentCopy = () => document.documentElement.dataset.ytsnapCopy === COPY_ID;
+
   chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+    if (!isCurrentCopy()) return; // a newer copy answers instead
     if (message.type === 'ping') {
       sendResponse({ ok: true }); // background.js checks this to know the script is running
     } else if (message.type === 'capture') {
@@ -26,7 +36,7 @@
   // ---------- Capture ----------
 
   async function capture() {
-    if (busy) return;
+    if (busy || !isCurrentCopy()) return;
     busy = true;
     try {
       const video = findMainVideo();
@@ -319,13 +329,19 @@
   // ---------- Camera button in the player controls ----------
 
   function addPlayerButton() {
+    if (!isCurrentCopy()) return;
     // The 2025+ player splits the right-hand buttons into groups; older layouts don't.
     const controls = document.querySelector('#movie_player .ytp-right-controls-left') ||
       document.querySelector('#movie_player .ytp-right-controls');
-    if (!controls || document.querySelector('#movie_player .ytsnap-button')) return;
+    if (!controls) return;
+    // Keep our own button; replace one that belongs to another copy of this script.
+    const existing = document.querySelector('#movie_player .ytsnap-button');
+    if (existing?.dataset.ytsnapCopy === COPY_ID) return;
+    existing?.remove();
 
     const button = document.createElement('button');
     button.className = 'ytp-button ytsnap-button';
+    button.dataset.ytsnapCopy = COPY_ID;
     button.title = 'Save screenshot (YT Snap)';
     button.setAttribute('aria-label', 'Save screenshot');
     button.appendChild(cameraIcon());

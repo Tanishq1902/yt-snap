@@ -256,18 +256,6 @@ Where to look when something breaks:
 
 There are no automated tests. The manual checklist and code notes are in [`CLAUDE.md`](CLAUDE.md).
 
-## 🗺️ Roadmap
-
-- [ ] **Backup and restore:** export everything into one file and import it back (so removing the extension is safe).
-- [ ] **Send to OneNote** (optional, opt-in): would need a Microsoft sign-in, so it stays off by default to keep YT Snap offline.
-
-## 🙏 Credits
-
-- [jsPDF](https://github.com/parallax/jsPDF) 2.5.2 (MIT) for PDF export.
-- [JSZip](https://github.com/Stuk/jszip) 3.10.1 (MIT) for ZIP export.
-
-Both are bundled in [`lib/`](lib/README.md) with their versions and SHA-256 checksums.
-
 ## 📄 License
 
 Released under the [MIT License](LICENSE).
